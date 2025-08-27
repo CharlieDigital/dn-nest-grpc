@@ -1,0 +1,25 @@
+syntax = "proto3";
+package server.Services;
+import "google/protobuf/empty.proto";
+
+message Contact {
+   string Id = 1;
+   string Name = 2;
+   string Email = 3;
+   string PhoneNumber = 4;
+}
+message ContactDto {
+}
+message ContactIdRequest {
+   string Id = 1;
+}
+message IEnumerable_Contact {
+   repeated Contact items = 1;
+}
+service ContactsService {
+   rpc AddContact (Contact) returns (.google.protobuf.Empty);
+   rpc DeleteContact (ContactIdRequest) returns (.google.protobuf.Empty);
+   rpc GetAllContacts (.google.protobuf.Empty) returns (IEnumerable_Contact);
+   rpc GetContact (ContactIdRequest) returns (ContactDto);
+   rpc UpdateContact (Contact) returns (.google.protobuf.Empty);
+}
